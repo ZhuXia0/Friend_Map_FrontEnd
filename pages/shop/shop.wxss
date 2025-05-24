@@ -92,7 +92,7 @@
 }
 
 .place-rating {
-  color: #2b20c2;
+  color: #dfe234;
 }
 .place-distance {
   color: #006eff;

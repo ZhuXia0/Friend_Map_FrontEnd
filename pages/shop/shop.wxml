@@ -1,0 +1,59 @@
+<view class="container">
+  <image class="background-image" src="../images/shop_bg.jpg" mode="aspectFill"></image>
+<!-- 店铺类型按钮 -->
+<view class="type-buttons">
+    <block wx:for="{{types}}" wx:key="type">
+      <view class="type-button bg-light-blue" bindtap="onTypeButtonTap" data-type="{{item.type}}">
+        <image class="type-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="type-text">{{item.name}}</text>
+      </view>
+      <!-- 你可以为其他按钮使用不同的背景色类，如 bg-light-green, bg-light-yellow 等 -->
+    </block>
+  </view>
+ 
+  <!-- 周边列表 -->
+  <view class="nearby-list">
+    <block wx:for="{{nearbyPlaces}}" wx:key="id">
+      <view class="nearby-item">
+        <image class="place-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view 
+        class="place-info {{selectedPlaceId === item.id ? 'selected' : ''}}" 
+        bindtap="onPlaceSelect" 
+        data-id="{{item.id}}"
+        data-location="{{item.location}}"
+        data-name="{{item.name}}"
+        data-description="{{item.description}}"
+        data-image="{{item.image}}"
+      >
+        <text class="place-name">{{item.name}}</text>
+        <text class="place-description">{{item.description}}</text>
+        <view class="place-rating">评分: {{item.rating}}</view>
+        <view class="place-distance">距离: {{item.distance}}公里</view>
+      </view>
+       
+      </view>
+    </block>
+  </view>
+  <!-- 在bottom-nav中添加新按钮 -->
+<view class="bottom-nav">
+  <!-- 新增的收藏按钮（左下角） -->
+  <view 
+    class="nav-button favorite-button" 
+    bindtap="onGiveStar"
+  >
+    <image class="nav-icon" src="../images/icon_favorite.png"></image>
+    <text class="nav-text">收藏地点</text>
+  </view>
+  
+  <!-- 原有的导航按钮（右下角） -->
+  <view 
+    class="nav-button navigate-button" 
+    bindtap="onNavigateTap" 
+    data-location="{{currentLocation}}"
+    data-name="{{currentPlaceName}}"
+  >
+    <image class="nav-icon" src="../images/nav-want.png"></image>
+    <text class="nav-text">我想去这里</text>
+  </view>
+</view>
+</view>

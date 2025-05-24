@@ -1,0 +1,42 @@
+<!--pages/starlocation/starlocation.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading">
+    <image src="../images/loading.png" mode="aspectFit"></image>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view wx:else class="location-list">
+    <block wx:for="{{starLocations}}" wx:key="id">
+      <view class="location-item">
+        <image class="location-image" src="{{item.image}}" mode="aspectFill"></image>
+        
+        <view class="location-info">
+          <text class="location-name">{{item.name}}</text>
+          <text class="location-desc">{{item.description}}</text>
+          <text class="location-distance">收藏时间: {{item.createTime}}</text>
+          
+          <!-- 取消收藏按钮 -->
+          <view class="action-buttons">
+            <view class="nav-button" bindtap="navigateToDetail"
+              data-location="{{item.location}}"
+              data-name="{{item.name}}">
+              <image src="../images/navigation.png" class="button-icon"></image>
+              <text>导航</text>
+            </view>
+            <view class="cancel-button" bindtap="cancelStar" data-id="{{item.id}}">
+              <image src="../images/close.png" class="button-icon"></image>
+              <text>取消收藏</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:if="{{starLocations.length === 0}}" class="empty-tip">
+      <image src="../images/empty.png" mode="aspectFit"></image>
+      <text>暂无收藏地点</text>
+    </view>
+  </view>
+</view>

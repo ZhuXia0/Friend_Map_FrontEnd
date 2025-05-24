@@ -1,0 +1,185 @@
+/* pages/settings/settings.wxss */
+.settings-container {
+  padding: 20rpx 0;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+}
+
+.settings-header {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+  background-color: #fff;
+}
+
+.settings-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.settings-list {
+  margin-top: 20rpx;
+  background-color: #fff;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+}
+
+.item-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+}
+
+.item-value {
+  font-size: 28rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.arrow-icon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.logout-btn {
+  margin: 60rpx 30rpx 0;
+  background-color: #ff4d4f;
+  color: white;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+}
+
+.logout-btn-hover {
+  opacity: 0.8;
+}
+
+.version-info {
+  text-align: center;
+  margin-top: 40rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.settings-modal,
+.privacy-modal {
+  width: 80%;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.privacy-modal {
+  height: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-header text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.modal-header image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.modal-content {
+  padding: 30rpx;
+  max-height: 60vh;
+}
+
+.privacy-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.radio-item {
+  display: block;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+}
+
+radio {
+  margin-right: 20rpx;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 20rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.modal-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 30rpx;
+  background-color: #f5f5f5;
+  color: #333;
+  border-radius: 8rpx;
+}
+
+.confirm-btn {
+  background-color: #07c160;
+  color: #fff;
+}
+
+.settings-container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.settings-item {
+  background-color: var(--bg-color);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.item-title {
+  color: var(--text-color);
+}

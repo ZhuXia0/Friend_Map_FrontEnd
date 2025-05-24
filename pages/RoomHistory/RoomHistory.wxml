@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <image src="../images/loading.png" mode="aspectFit" class="loading-gif"></image>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 房间列表 -->
+  <view wx:elif="{{roomRecords.length > 0}}" class="room-list">
+    <block wx:for="{{roomRecords}}" wx:key="id">
+      <view class="room-card">
+        <view class="card-header">
+          <text class="room-name">{{item.groupName || '未命名房间'}}</text>
+          <text class="room-time">{{item.createAt || '未知时间'}}</text>
+        </view>
+        
+        <view class="card-content">
+          <view class="info-grid">
+            <view class="info-item">
+              <text class="info-label">记录ID</text>
+              <text class="info-value">{{item.id}}</text>
+            </view>
+
+            <view class="info-item">
+              <text class="info-label">昵称</text>
+              <text class="info-value">{{item.nickname || '未知'}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">人数上限</text>
+              <text class="info-value">{{item.numberPeople}}人</text>
+            </view>
+          </view>
+          
+          <view class="info-row full-width">
+            <text class="info-label">房间介绍</text>
+            <text class="info-value">{{item.introduction || '暂无介绍'}}</text>
+          </view>
+          
+          <view class="info-row full-width">
+            <text class="info-label">创建时间</text>
+            <text class="info-value">{{item.createAt}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-container">
+    <image src="../images/empty.png" class="empty-image"></image>
+    <text class="empty-text">暂无历史房间记录</text>
+  </view>
+</view>

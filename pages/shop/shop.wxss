@@ -1,0 +1,168 @@
+.container {
+  padding: 10px;
+}
+.type-buttons {
+  display: flex;
+  flex-wrap: nowrap; 
+  margin-bottom: 20px;
+  padding: 3px; 
+  background-color: #76d1f5; /* 可选，为按钮容器添加背景色 */
+}
+ 
+.type-button {
+  display: flex;
+  flex-direction: column; /* 改为列布局，使图片在上，文字在下 */
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-right: 10px; /* 使用 margin-right 而不是 margin，以避免按钮之间的垂直间距 */
+  /* 移除背景色，改为使用类来设置不同的背景色 */
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  width: 66px; /* 设置按钮的固定宽度 */
+  height: 80px;
+  text-align: center; /* 确保文字居中 */
+  box-sizing: border-box; /* 确保 padding 和 border 包含在宽度内 */
+}
+ 
+/* 由于微信小程序不支持伪类和复杂的悬停效果，这里只提供基础样式 */
+/* 如果需要悬停效果，可以考虑在 JS 中添加点击或触摸事件来改变样式 */
+ 
+/* 定义不同的背景色类 */
+.type-button.bg-light-blue {
+  background-color: #e6f7ff;
+}
+ 
+.type-button.bg-light-green {
+  background-color: #eaffea;
+}
+ 
+.type-button.bg-light-yellow {
+  background-color: #ffffe6;
+}
+ 
+/* 你可以根据需要添加更多背景色类 */
+ 
+.type-icon {
+  width: 48px; /* 调整图标大小 */
+  height: 48px;
+  margin-bottom: 5px; /* 图标和文字之间的间距 */
+}
+ 
+.type-text {
+  font-size: 14px; /* 设置文字大小 */
+  color: #333333; /* 设置文字颜色 */
+}
+
+.nearby-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nearby-item {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.place-image {
+  width: 100px;
+  height: 100px;
+}
+
+.place-info {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.place-name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.place-description {
+  margin: 5px 0;
+  color: #666;
+}
+
+.place-rating {
+  color: #2b20c2;
+}
+.place-distance {
+  color: #006eff;
+}
+
+/* 底部导航容器 */
+.bottom-nav {
+  position: fixed;
+  bottom: 20rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20rpx;
+}
+
+/* 基础按钮样式 */
+.nav-button {
+  position: relative; /* 改为相对定位，由容器控制位置 */
+  background: linear-gradient(45deg, #184c88, #5c97d3);
+  border-radius: 40rpx;
+  padding: 12rpx 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(53, 122, 189, 0.3);
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+/* 收藏按钮特定样式 */
+.favorite-button {
+  background: linear-gradient(45deg, #4CAF50, #8BC34A); /* 绿色渐变 */
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 导航按钮特定样式 */
+.navigate-button {
+  background: linear-gradient(45deg, #184c88, #5c97d3); /* 保持原有蓝色 */
+}
+
+.nav-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.nav-text {
+  color: white;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.nav-button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 选中状态样式 */
+.place-info.selected {
+  background-color: #f1dcf0; /* 选中背景色 */
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(53, 122, 189, 0.1);
+  transition: all 0.3s;
+}
+
+/* 背景图片 */
+.background-image {
+  position: fixed; /* 固定定位 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* 将图片置于最底层 */
+}

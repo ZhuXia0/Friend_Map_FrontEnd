@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="input-group">
+    <label class="label">房间名:</label>
+    <input class="input" type="text" placeholder="请输入房间名" bindinput="onRoomNameInput" />
+  </view>
+
+  <view class="input-group">
+    <label class="label">人数:</label>
+    <picker 
+      class="picker" 
+      mode="selector" 
+      range="{{peopleOptions}}" 
+      bindchange="onPeopleNumberChange"
+    >
+      <view class="picker-text">
+        {{number_people || '请选择人数'}}
+        <text wx:if="{{number_people}}">人</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="input-group">
+    <label class="label">简介:</label>
+    <input class="input" type="text" placeholder="请输入简介" bindinput="onIntroductionInput" />
+  </view>
+  
+  <view class="input-group">
+    <label class="label">设置密码:</label>
+    <switch class="switch" bindchange="onPasswordSwitchChange" />
+  </view>
+  
+  <view class="input-group" wx:if="{{hasPassword}}">
+    <label class="label">密码:</label>
+    <input class="input" type="password" placeholder="请输入密码" bindinput="onPasswordInput" />
+  </view>
+  
+  <button class="create-button" bindtap="onCreateRoom">创建房间</button>
+</view>

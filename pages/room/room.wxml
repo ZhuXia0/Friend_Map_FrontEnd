@@ -1,0 +1,55 @@
+<view class="container">
+  <image class="background-image" src="../images/room_bg.jpg" mode="aspectFill"></image>
+  <view class="button-container">
+    <view class="btn_create" bindtap="createRoom">
+      <image class="btn-image" src="../images/create_group.png" mode="aspectFit"></image>
+      <text class="btn-text">创建房间</text>
+    </view>
+    <view class="btn_join" bindtap="joinRoom">
+      <text class="btn-text">加入房间</text>
+      <image class="btn-image" src="../images/join_group.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view class="nearby-people">
+    <text>开放房间</text>
+  </view>
+
+  <view class="room-list">
+    <view 
+      class="room-item" 
+      wx:for="{{rooms}}" 
+      wx:key="roomId"
+      data-roomid="{{item.roomId}}"
+      data-haspassword="{{item.hasPassword}}"
+      bindtap="handleRoomItemTap"
+    >
+      <view class="room-info">
+        <text class="room-id">房间号: {{item.roomId}}</text>
+        <text class="room-name">房间名: {{item.roomName}}</text>
+      </view>
+      <text class="password-info">是否有密码: {{item.hasPassword ? '是' : '否'}}</text>
+    </view>
+  </view>
+
+  <!-- 密码输入弹窗 -->
+  <view wx:if="{{showPasswordDialog}}" class="password-dialog-mask">
+    <view class="password-dialog">
+      <view class="dialog-header">
+        <text>请输入房间密码</text>
+      </view>
+      <view class="dialog-body">
+        <input 
+          type="password" 
+          placeholder="请输入密码" 
+          value="{{passwordInput}}"
+          bindinput="handlePasswordInput"
+        />
+      </view>
+      <view class="dialog-footer">
+        <button bindtap="cancelPassword">取消</button>
+        <button bindtap="confirmPassword">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

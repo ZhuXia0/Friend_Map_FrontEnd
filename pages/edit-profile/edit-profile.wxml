@@ -1,0 +1,87 @@
+<!--pages/edit-profile/edit-profile.wxml-->
+<view class="container">
+  <view class="back-btn" bindtap="backForm">返回</view>
+  <view class="header">
+    <image src="../images/mine.png" class="back-icon" bindtap="navigateBack"></image>
+    <text class="title">编辑个人信息</text>
+    <view class="save-btn" bindtap="submitForm">保存</view>
+    
+  </view>
+ 
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">头像</text>
+      <button class="avatar-wrapper" open-type="chooseAvatar"         bind:chooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          <div class="avatar-overlay">
+          <image class="edit-icon" src="../images/edit.png" mode="widthFix"></image>
+          <div class="edit-text">更换头像</div>
+          </div>
+      </button>
+      
+    </view>
+ 
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input 
+        class="input" 
+        placeholder="请输入昵称" 
+        value="{{userInfo.nickName}}" 
+        bindinput="onNickNameInput"
+        maxlength="20"
+      />
+    </view>
+ 
+    <view class="form-item">
+      <text class="label">性别</text>
+      <view class="gender-group">
+        <view 
+          class="gender-item {{userInfo.gender === '男' ? 'active' : ''}}" 
+          bindtap="setGender" 
+          data-gender="男"
+        >
+          <image src="../images/male.png" class="gender-icon"></image>
+          <text>男</text>
+        </view>
+        <view 
+          class="gender-item {{userInfo.gender === '女' ? 'active' : ''}}" 
+          bindtap="setGender" 
+          data-gender="女"
+        >
+          <image src="../images/female.png" class="gender-icon"></image>
+          <text>女</text>
+        </view>
+      </view>
+    </view>
+ 
+    <view class="form-item">
+  <text class="label">地区</text>
+  
+  <!-- 国家选择（单选项） -->
+  <view class="gender-group">
+    <view 
+      class="gender-item {{userInfo.country === '中国' ? 'active' : ''}}" 
+      bindtap="setCountry" 
+      data-country="中国"
+    >
+      <image src="../images/china-flag.png" class="gender-icon"></image> <!-- 添加国旗图标 -->
+      <text>中国</text>
+    </view>
+  </view>
+
+  <!-- 省市选择 -->
+  <view class="region-picker">
+    <picker 
+      mode="region" 
+      bindchange="onRegionChange" 
+      value="{{region}}"
+    >
+      <view class="picker">
+        {{userInfo.province || '请选择省份'}} - {{userInfo.city || '请选择城市'}}
+      </view>
+    </picker>
+  </view>
+  </view>
+  </view>
+
+</view>

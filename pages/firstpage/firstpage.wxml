@@ -1,0 +1,69 @@
+<!--pages/firstpage/firstpage.wxml-->
+<GaodeHeader class="noDaohang" bindchangeType="changeGaodeType" type="{{gaode_type}}" NavigationOrNot="{{daohang}}"></GaodeHeader>
+<view class="section">
+  <!-- 当前位置 -->
+  <GaodeInputTips bindcustomEvent="handleCustomEvent" city="{{city}}" longitude="{{longitude}}" latitude="{{latitude}}" defaultValue="{{'当前位置'}}" inputType="start"></GaodeInputTips>
+
+  <!-- 目的地 -->
+  <GaodeInputTips bindcustomEvent="handleCustomEvent" city="{{city_e}}" longitude="{{longitude_e}}" latitude="{{latitude_e}}" defaultValue="{{'目的地'}}" inputType="end" ></GaodeInputTips>
+
+
+
+</view>
+<view class="map_container" style="margin-top: 110px">
+  <view 
+    class="map-control-button" 
+    bindtap="getShopRounte"
+    style="left: 20rpx; bottom: 20rpx;"
+  >
+  <image 
+      src="../images/box-want.png" 
+      class="button-icon"
+      mode="aspectFit"
+    />
+  </view>
+  <!-- 导航弹窗 -->
+  <view wx:if="{{isNavigating}}" 
+       class="nav-guide-mask" 
+       catchtouchmove="preventTouchMove">
+  <!-- 导航指示器 -->
+  <view class="nav-indicator"></view>
+  
+  <!-- 内容区域 -->
+  <view class="nav-content">
+    <text class="nav-title" decode="{{true}}">{{currentInstruction}}</text>
+  </view>
+  
+</view>
+  <map wx:if="{{gaode_type !== 'bus' && mapState}}" class="map" id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="14" show-location="true" markers="{{markers}}" bindmarkertap="makertap" polyline="{{polyline}}" include-points="{{includePoints}}"></map>
+  <!-- 公交 -->
+  <view wx:if="{{gaode_type === 'bus' && mapState}}">
+    <view class="text_box" wx:for="{{transits}}" wx:for-item="i" wx:key="i">
+      <text class="text_item" wx:for="{{i.transport}}" wx:for-item="j" wx:key="j">
+        {{j}}
+      </text>
+      <view wx:if="{{index < transits.length - 1}}" style="height: 1rpx; background-color: #ccc; margin: 10rpx 0;"></view>
+    </view>
+  </view>
+  <!-- 搜索错误 -->
+  <view wx:if="{{!mapState}}">搜索中...</view>
+</view>
+<view class="map_text" wx:if="{{gaode_type !== 'bus' }}">
+  <text class="h1">{{textData.name}}</text>
+  <text>{{textData.desc}}</text>
+  <view class="text_box_daohang" wx:if="{{daohang}}">
+    <view class="text">{{distance}}</view>
+    <view class="text">{{cost}}</view>
+  </view>
+  <view class="botton-nav" wx:if="{{daohang}}">
+    <view 
+      class="nav-button" 
+      bindtap="onNavigateTap" 
+      data-location="{{currentLocation}}"
+      data-name="{{currentPlaceName}}"
+    >
+      <image class="nav-icon" src="../images/nav-arrow.png"></image>
+      <text class="nav-text">{{isNavigating ? '取消导航' : '导航至选中地点'}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<!-- pages/about/about.wxml -->
+<view class="about-container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <image class="back-icon" src="../images/back.png" bindtap="goBack"></image>
+    <text class="title">关于朋友地图</text>
+  </view>
+
+  <!-- 应用信息 -->
+  <view class="app-info">
+    <image class="app-logo" src="../images/map.png"></image>
+    <text class="app-name">朋友地图</text>
+    <text class="app-version">版本 1.0.0</text>
+  </view>
+
+  <!-- 作者寄语 -->
+  <view class="author-message">
+    <text class="message-title">开发者的话</text>
+    <text class="message-content">
+      亲爱的用户：
+
+      感谢您使用"朋友地图"！这款应用是我用心打造的产品，旨在帮助您和朋友之间更好地分享位置、发现周边有趣的地方。
+
+      开发这款应用的初衷源于我自己的经历 - 经常和朋友约见面却找不到对方，或者发现不了附近的好去处。我希望通过这个应用能解决这些烦恼，让社交更轻松。
+
+      如果您有任何建议或反馈，欢迎随时联系我们。您的意见将帮助我们做得更好！
+
+      祝您使用愉快！
+
+      开发者敬上
+    </text>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="contact-info">
+    <view class="contact-item">
+      <image class="contact-icon" src="../images/icon_email.png"></image>
+      <text class="contact-text">2628334848@qq.com</text>
+    </view>
+    <view class="contact-item">
+      <image class="contact-icon" src="../images/icon_wechat.png"></image>
+      <text class="contact-text">ywk2628334848</text>
+    </view>
+    <view class="contact-item">
+      <text class="contact-text">      是不是模仿的有模有样😁</text>
+    </view>
+  </view>
+
+  <!-- 版权信息 -->
+  <view class="copyright">
+    <text>© 2025 朋友地图 版权所有</text>
+  </view>
+</view>

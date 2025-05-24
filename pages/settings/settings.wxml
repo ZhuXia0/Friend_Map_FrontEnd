@@ -1,0 +1,169 @@
+<view class="settings-container theme-{{currentTheme}}">
+<view class="settings-container">
+  <!-- 头部标题 -->
+  <view class="settings-header">
+    <text class="settings-title">设置</text>
+  </view>
+  
+  <!-- 设置项列表 -->
+  <view class="settings-list">
+    <!-- 通知设置 -->
+    <view class="settings-item">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_notification.png"></image>
+        <text class="item-title">通知设置</text>
+      </view>
+      <switch checked="{{notificationEnabled}}" bindchange="toggleNotification" color="#07c160"/>
+    </view>
+    
+    <!-- 位置共享 -->
+    <view class="settings-item">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_location.png"></image>
+        <text class="item-title">位置共享</text>
+      </view>
+      <switch checked="{{locationSharingEnabled}}" bindchange="toggleLocationSharing" color="#07c160"/>
+    </view>
+    
+    <!-- 主题设置 -->
+    <view class="settings-item"  bindtap="showThemeModal">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_theme.png"></image>
+        <text class="item-title">主题设置</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{themeName}}</text>
+        <image class="arrow-icon" src="../images/icon_arrow.png"></image>
+      </view>
+    </view>
+    
+    <!-- 语言设置 -->
+    <view class="settings-item" bindtap="showLanguageModal">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_language.png"></image>
+        <text class="item-title">语言设置</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{languageName}}</text>
+        <image class="arrow-icon" src="../images/icon_arrow.png"></image>
+      </view>
+    </view>
+    
+    <!-- 清除缓存 -->
+    <view class="settings-item" bindtap="clearCache">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_cache.png"></image>
+        <text class="item-title">清除缓存</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{cacheSize}}</text>
+        <image class="arrow-icon" src="../images/icon_arrow.png"></image>
+      </view>
+    </view>
+    
+    <!-- 隐私政策 -->
+    <view class="settings-item" bindtap="showPrivacyModal">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_privacy.png"></image>
+        <text class="item-title">隐私政策</text>
+      </view>
+      <image class="arrow-icon" src="../images/icon_arrow.png"></image>
+    </view>
+    
+    <!-- 关于我们 -->
+    <view class="settings-item" bindtap="navigateToAboutUs">
+      <view class="item-left">
+        <image class="item-icon" src="../images/icon_about.png"></image>
+        <text class="item-title">关于我们</text>
+      </view>
+      <image class="arrow-icon" src="../images/icon_arrow.png"></image>
+    </view>
+  </view>
+  
+  <!-- 退出登录按钮 -->
+  <button class="logout-btn" bindtap="confirmLogout" hover-class="logout-btn-hover" wx:if="{{isLoggedIn}}">退出登录</button>
+  
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>当前版本: {{version}}</text>
+  </view>
+
+  
+  
+  
+  <!-- 主题设置弹窗 -->
+  <view wx:if="{{showThemeModal}}" class="modal-mask" catchtouchmove="preventTouchMove">
+    <view class="settings-modal">
+      <view class="modal-header">
+        <text>主题设置</text>
+        <image src="../images/close.png" bindtap="hideThemeModal"></image>
+      </view>
+      <view class="modal-content">
+        <radio-group bindchange="changeTheme">
+          <block wx:for="{{themes}}" wx:key="id">
+            <label class="radio-item">
+              <radio value="{{item.id}}" checked="{{item.id === currentTheme}}"/>
+              <text>{{item.name}}</text>
+            </label>
+          </block>
+        </radio-group>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn" bindtap="hideThemeModal">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="confirmThemeChange">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 语言设置弹窗 -->
+  <view wx:if="{{showLanguageModal}}" class="modal-mask" catchtouchmove="preventTouchMove">
+    <view class="settings-modal">
+      <view class="modal-header">
+        <text>语言设置</text>
+        <image src="../images/close.png" bindtap="hideLanguageModal"></image>
+      </view>
+      <view class="modal-content">
+        <radio-group bindchange="changeLanguage">
+          <block wx:for="{{languages}}" wx:key="id">
+            <label class="radio-item">
+              <radio value="{{item.id}}" checked="{{item.id === currentLanguage}}"/>
+              <text>{{item.name}}</text>
+            </label>
+          </block>
+        </radio-group>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn" bindtap="hideLanguageModal">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="confirmLanguageChange">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 隐私政策弹窗 -->
+  <view wx:if="{{showPrivacyModal}}" class="modal-mask" catchtouchmove="preventTouchMove">
+    <view class="privacy-modal">
+      <view class="modal-header">
+        <text>隐私政策</text>
+        <image src="../images/close.png" bindtap="hidePrivacyModal"></image>
+      </view>
+      <scroll-view class="modal-content" scroll-y>
+        <text class="privacy-content">
+          1. 信息收集
+          我们可能会收集以下信息：地址，姓名，手机号
+          2. 信息使用
+          收集的信息将用于：定位，导航，授权
+          3. 信息保护
+          我们采取适当措施保护您的个人信息
+          4. 信息共享
+          我们不会将您的个人信息出售或出租给第三方
+          5. 政策变更
+          我们可能会不时更新本隐私政策
+        </text>
+      </scroll-view>
+      <view class="modal-footer">
+        <button class="modal-btn confirm-btn" bindtap="hidePrivacyModal">我知道了</button>
+      </view>
+    </view>
+  </view>
+</view>
+</view>

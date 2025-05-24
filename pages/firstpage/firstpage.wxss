@@ -1,0 +1,249 @@
+/* pages/firstpage/firstpage.wxss */
+
+.section{
+  height: 80px;
+  width: 100%;
+}
+.section input{
+  width:90%;
+  margin:5px auto;
+  border:1px solid #c3c3c3;
+  height:30px;
+  border-radius: 3px;
+  padding: 0 5px;
+}
+.map_container{
+  position: absolute;
+  top: 0;
+  bottom: 80px;
+  left: 0;
+  right: 0;
+}
+.map{
+  width: 100%;
+  height: 100%;
+}
+.map_text{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0px;
+  height: 80px;
+  background: #fff;
+  padding: 0 15px;
+}
+text{
+  margin: 5px 0;
+  display: block;
+  font-size:12px;
+}
+.h1{
+  margin: 15px 0;
+  font-size:15px;
+}
+.nav-button {
+  z-index: 999;
+  position: fixed; /* 确保使用固定定位 */
+  right: 20rpx;    /* 控制距离右边距离 */
+  bottom: 20rpx;   /* 控制距离底部距离 */
+  background: linear-gradient(45deg, #184c88, #5c97d3);
+  border-radius: 40rpx;
+  padding: 12rpx 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(53, 122, 189, 0.3);
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+/* 其余样式保持不变 */
+.nav-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+.nav-text {
+  font-size: 24rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.nav-button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 修改后的遮罩层样式 */
+.nav-guide-mask {
+  position: fixed;
+  top: 20%; /* 控制弹窗垂直位置 */
+  left: 50%;
+  transform: translateX(-50%); /* 水平居中 */
+  width: 90%;
+  max-width: 600rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+/* 导航指示器样式调整 */
+.nav-indicator {
+  width: 80rpx;
+  height: 8rpx;
+  background: #07c160;
+  border-radius: 4rpx;
+  margin: 32rpx auto;
+  position: relative;
+}
+
+/* 添加指示器装饰 */
+.nav-indicator::before {
+  content: '';
+  position: absolute;
+  top: -12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 16rpx;
+  background: #ffffff;
+  border: 4rpx solid #07c160;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* 内容区域调整 */
+.nav-content {
+  padding: 0 40rpx;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 移除底部操作按钮（根据需求保留） */
+.nav-actions {
+  display: none; /* 如果不需要操作按钮可以隐藏 */
+}
+
+/* 新增按钮样式 */
+.map-control-button {
+  position: absolute;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* 确保按钮在最上层 */
+}
+
+.button-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 公交信息容器样式 */
+.text_box {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  padding: 20rpx 24rpx;
+  margin: 20rpx;
+}
+
+/* 每条公交线路样式 */
+.text_item {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+  padding: 12rpx 0;
+  position: relative;
+  padding-left: 40rpx;
+}
+
+/* 公交线路前的图标 */
+.text_item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30rpx;
+  height: 30rpx;
+  background-color: #1aad19;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20rpx;
+}
+
+/* 分隔线样式 */
+.text_box > view {
+  height: 1rpx;
+  background-color: #eaeaea;
+  margin: 16rpx 0;
+}
+
+/* 第一条线路特殊样式 */
+.text_item:first-child {
+  font-weight: bold;
+  color: #1aad19;
+  font-size: 32rpx;
+}
+
+/* 第二条线路特殊样式 */
+.text_item:nth-child(2) {
+  font-weight: bold;
+  color: #60ccdf;
+  font-size: 32rpx;
+}
+/* 第三条线路特殊样式 */
+.text_item:nth-child(3) {
+  font-weight: bold;
+  color: #1aad19;
+  font-size: 32rpx;
+}
+/* 添加动画效果 */
+.text_item {
+  transition: all 0.3s ease;
+}
+
+.text_item:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 导航信息容器 */
+.text_box_daohang {
+  justify-content: space-between;
+  background-color: #f7f7f7;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  margin: 20rpx;
+}
+
+/* 距离样式 */
+.text_distance {
+  display: inline-block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 花费样式 */
+.text_cost {
+  display: inline-block;
+  font-size: 28rpx;
+  color: #07c160;
+  font-weight: 500;
+}

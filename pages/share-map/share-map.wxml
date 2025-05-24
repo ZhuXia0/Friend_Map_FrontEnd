@@ -1,0 +1,113 @@
+<!-- pages/map/map.wxml -->
+<view class="container">
+  <!-- 地图 - 现在会铺满整个屏幕 -->
+  <map 
+    id="map"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    include-points="{{includePoints}}"
+    show-location
+    style="width: 100%; height: 100vh;"
+    bindmarkertap="handleMarkerTap"
+  >
+  </map>
+  
+  <!-- 左上角房间信息按钮 - 添加文字 -->
+  <view class="room-info-btn" bindtap="toggleRoomInfo">
+    <image src="../images/share-map-info.png" mode="aspectFit"></image>
+    <text class="btn-text">房间信息</text>
+  </view>
+  
+  <!-- 右上角复制邀请码按钮 - 添加文字 -->
+  <view class="invite-btn" bindtap="copyInviteCode">
+    <image src="../images/share-map-copy.png" mode="aspectFit"></image>
+    <text class="btn-text">复制邀请</text>
+  </view>
+  <view class="test-btn" bindtap="selectbyroomid">
+    <text>更新房间成员</text>
+  </view>
+  <!-- 房间信息弹窗 -->
+  <view class="room-info-modal" wx:if="{{showRoomInfo}}">
+    <view class="modal-content">
+      <view class="close-btn" bindtap="toggleRoomInfo">×</view>
+      <view class="info-title">{{roomInfo.name}}</view>
+      <view class="info-item">
+        <text class="info-label">房间号：</text>
+        <text>{{roomInfo.id}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">容纳人数：</text>
+        <text>{{roomInfo.capacity}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">描述：</text>
+        <text>{{roomInfo.description}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">邀请码：</text>
+        <text>{{roomInfo.inviteCode}}</text>
+      </view>
+      <button class="navigate-btn" bindtap="navigateToRoom">导航初始位置</button>
+    </view>
+  </view>
+  
+  <!-- 导航控制面板 -->
+  <!-- pages/map/map.wxml -->
+<!-- 修改公交方案选择位置，放在导航信息上方 -->
+<view class="navigation-panel" wx:if="{{daohang}}">
+  <!-- 公交方案选择 - 移动到导航信息上方 -->
+  <view class="bus-plans-container" wx:if="{{gaode_type === 'bus' && showBusPlans}}">
+    <view class="bus-plans-title">公交方案选择</view>
+    <scroll-view class="bus-plans-scroll" scroll-y>
+      <view 
+        class="bus-plan-item {{item.selected ? 'selected' : ''}}" 
+        wx:for="{{busPlans}}" 
+        wx:key="id"
+        bindtap="selectBusPlan"
+        data-index="{{index}}"
+      >
+        <view class="bus-plan-header">
+          <text class="bus-plan-cost">{{item.cost}}</text>
+          <text class="bus-plan-duration">{{item.duration}}</text>
+        </view>
+        <view class="bus-plan-content">
+          <text class="bus-plan-lines">{{item.busLines}}</text>
+          <text class="bus-plan-walk">步行{{item.walkingDistance}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 导航信息 -->
+  <view class="navigation-info">
+    <text class="instruction">{{currentInstruction}}</text>
+    <view class="distance-info">
+      <text>{{distance}}</text>
+      <text>{{cost}}</text>
+    </view>
+  </view>
+  
+  <!-- 导航控制按钮 -->
+  <view class="navigation-controls">
+    <block wx:for="{{navigationControls}}" wx:key="type">
+      <view 
+        class="control-item {{gaode_type === item.type ? 'active' : ''}}" 
+        bindtap="changeGaodeType" 
+        data-type="{{item.type}}"
+      >
+        <image src="{{item.icon}}" mode="aspectFit"></image>
+        <text>{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+  
+  <button 
+    class="start-navigate-btn {{isNavigating ? 'stop' : 'start'}}" 
+    bindtap="onNavigateTap"
+  >
+    {{isNavigating ? '结束导航' : '开始导航'}}
+  </button>
+</view>
+</view>

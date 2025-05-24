@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <image src="../images/loading.png" mode="aspectFit" class="loading-gif"></image>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 记录列表 -->
+  <view wx:elif="{{navigationRecords.length > 0}}" class="record-list">
+    <block wx:for="{{navigationRecords}}" wx:key="id">
+      <view class="record-card" bindtap="navigateToDetail" 
+            data-location="{{item.location}}" 
+            data-name="{{item.name}}" 
+            data-address="{{item.address}}">
+        
+        <view class="card-header">
+          <text class="record-name">{{item.name}}</text>
+          <text class="record-time">{{formatTime(item.updateTime)}}</text>
+        </view>
+        
+        <view class="card-content">
+          <view class="info-row">
+            <image src="../images/icon_location.png" class="info-icon"></image>
+            <text class="info-text">{{item.address || '暂无详细地址'}}</text>
+          </view>
+          
+          <view class="info-row">
+            <image src="../images/share-map-walk.png" class="info-icon"></image>
+            <text class="info-text">{{item.district}}</text>
+          </view>
+          
+          <view class="info-row">
+            <image src="../images/icon_cache.png" class="info-icon"></image>
+            <text class="info-text">行政区划代码: {{item.adcode}}</text>
+          </view>
+        </view>
+        
+        <view class="card-footer">
+          <text class="view-location">点击查看位置 ></text>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-container">
+    <image src="../images/empty.png" class="empty-image"></image>
+    <text class="empty-text">暂无导航记录</text>
+  </view>
+</view>

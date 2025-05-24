@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="input-group">
+    <label class="label">房间邀请码:</label>
+    <input class="input" type="text" placeholder="请输入房间邀请码" bindinput="onCodeInput" />
+  </view>
+  <button class="join-button" bindtap="onJoinRoom">加入房间</button>
+</view>

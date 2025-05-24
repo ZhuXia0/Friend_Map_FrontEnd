@@ -1,0 +1,192 @@
+<!-- pages/mine/mine.wxml -->
+<view class="container">
+  <image class="background-image" src="../images/background.jpg" mode="aspectFill"></image>
+  <!-- 顶部用户信息区域 -->
+  <view class="user-header" bindtap="navigateToEditProfile" wx:if="{{userInfo.nickName}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickName || '点击登录'}}</text>
+      <text class="welcome">欢迎使用朋友地图</text>
+    </view>
+    <button class="login-btn" bindtap="getUserProfile" wx:if="{{!userInfo.nickName}}">登录/注册</button>
+  </view>
+
+  <!-- 功能入口区域 -->
+  <view class="function-grid">
+    <view class="function-item" bindtap="getMyLocation">
+      <image class="function-icon" src="../images/icon_location.png"></image>
+      <text class="function-text">我的位置</text>
+    </view>
+    <view class="function-item" bindtap="getNavigationRecord">
+      <image class="function-icon" src="../images/icon_navigation.png"></image>
+      <text class="function-text">导航记录</text>
+    </view>
+    <view class="function-item" bindtap="getStarLocation">
+      <image class="function-icon" src="../images/icon_favorite.png"></image>
+      <text class="function-text">收藏地点</text>
+    </view>
+    <view class="function-item" bindtap="getRoomHistory">
+      <image class="function-icon" src="../images/icon_history.png"></image>
+      <text class="function-text">曾经房间</text>
+    </view>
+  </view>
+
+  <!-- 服务卡片区域 -->
+  <view class="service-card">
+    <view class="card-header">
+      <text class="card-title">常用服务</text>
+      <text class="card-more" bindtap="more">更多 ></text>
+    </view>
+    <view class="card-body">
+      <view class="service-item" bindtap="openParkingPayment">
+        <image class="service-icon" src="../images/icon_parking.png"></image>
+        <text class="service-text">停车缴费</text>
+      </view>
+      <view class="service-item" bindtap="getStaticMap">
+        <image class="service-icon" src="../images/icon_traffic.png"></image>
+        <text class="service-text">静态地图</text>
+      </view>
+      <view class="service-item"  bindtap="getWeatherByLocation">
+        <image class="service-icon" src="../images/icon_weather.png"></image>
+        <text class="service-text">天气查询</text>
+      </view>
+      <view class="service-item" bindtap="locationShare">
+        <image class="service-icon" src="../images/icon_share.png"></image>
+        <text class="service-text">位置共享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部功能区 -->
+  <view class="bottom-function">
+    <view class="bottom-item" bindtap="goToSettingsPage">
+      <image class="bottom-icon" src="../images/icon_setting.png"></image>
+      <text class="bottom-text">设置</text>
+    </view>
+    <view class="bottom-item" bindtap="goToFeedbackPage">
+      <image class="bottom-icon" src="../images/icon_feedback.png"></image>
+      <text class="bottom-text">反馈</text>
+    </view>
+    <view class="bottom-item" bindtap="goToAboutPage">
+      <image class="bottom-icon" src="../images/icon_about.png"></image>
+      <text class="bottom-text">关于</text>
+    </view>
+  </view>
+
+ <!-- 天气弹窗 -->
+ <view wx:if="{{showWeatherModal}}" class="modal-mask" >
+    <view class="weather-modal">
+      <view class="modal-header">
+        <text>{{weatherData.city.data}}天气</text>
+        <image src="../images/close.png" bindtap="closeWeatherModal"></image>
+      </view>
+      <view class="modal-content">
+        <view class="weather-today">
+          <text class="temp">{{weatherData.temperature.data}}°C</text>
+          <text class="weather">{{weatherData.weather.data}}</text>
+        </view>
+        <view class="weather-detail">
+          <text>{{weatherData.winddirection.text}}: {{weatherData.winddirection.data}}</text>
+          <text>{{weatherData.windpower.text}}: {{weatherData.windpower.data}}</text>
+          <text>{{weatherData.humidity.text}}: {{weatherData.humidity.data}}</text>
+          <text>更新时间: {{weatherData.liveData.reporttime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 位置信息弹窗 -->
+<view wx:if="{{showLocationModal}}" class="modal-mask" >
+  <view class="location-modal">
+    <view class="modal-header">
+      <text>当前位置信息</text>
+      <image src="../images/close.png" bindtap="closeLocationModal"></image>
+    </view>
+    <view class="modal-content">
+      <view class="location-info">
+        <text class="info-title">所在位置</text>
+        <text class="info-content">{{locationData.address}}</text>
+      </view>
+      
+      <view class="location-detail">
+        <text>省份: {{locationData.province}}</text>
+        <text>城市: {{locationData.city}}</text>
+        <text>区县: {{locationData.district}}</text>
+        <text>街道: {{locationData.street}}</text>
+        <text>门牌号: {{locationData.streetNumber}}</text>
+      </view>
+      <button class="view-3d-btn" hover-class="view-3d-btn-hover"bindtap="view3DLocation">查看立体位置</button>
+    </view>
+  </view>
+</view>
+<!--停车缴费弹窗 -->
+<view wx:if="{{showParkingModal}}" class="modal-mask" >
+  <view class="parking-modal">
+    <view class="modal-header">
+      <text>停车缴费</text>
+      <image src="../images/close.png" bindtap="closeParkingModal"></image>
+    </view>
+    <view class="parking-options">
+      <view class="parking-option" bindtap="scanToPay">
+        <image class="option-image" src="../images/scan_pay.png"></image>
+        <text class="option-text">扫一扫缴费</text>
+      </view>
+      <view class="parking-option" bindtap="openMiniProgram">
+        <image class="option-image" src="../images/miniprogram_pay.png"></image>
+        <text class="option-text">其他小程序缴费</text>
+      </view>
+    </view>
+  </view>
+</view>
+<!-- 静态地图弹窗 -->
+<view wx:if="{{showStaticMapModal}}" class="modal-mask" >
+  <view class="static-map-modal">
+    <view class="modal-header">
+      <text>当前位置地图</text>
+      <image src="../images/close.png" bindtap="closeStaticMapModal"></image>
+    </view>
+    <view class="modal-content">
+      <!-- 地图容器 -->
+      <view class="map-container">
+        <map 
+          id="staticMap"
+          longitude="{{currentLocation.longitude}}"
+          latitude="{{currentLocation.latitude}}"
+          scale="{{mapScale}}"
+          markers="{{markers}}"
+          show-location
+          style="width: 100%; height: 300px;"
+        ></map>
+        <!-- 地图操作按钮 -->
+        <view class="map-controls">
+          <button class="map-btn zoom-in" bindtap="zoomIn">+</button>
+          <button class="map-btn zoom-out" bindtap="zoomOut">-</button>
+          <button class="map-btn locate" bindtap="refreshLocation">
+            <image src="../images/location.png" mode="aspectFit"></image>
+          </button>
+        </view>
+      </view>
+      
+      <!-- 地图信息展示 -->
+      <view class="map-info">
+        <view class="info-item">
+          <text class="info-label">经度:</text>
+          <text class="info-value">{{currentLocation.longitude || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">纬度:</text>
+          <text class="info-value">{{currentLocation.latitude || '--'}}</text>
+        </view>
+        
+        
+      </view>
+     
+      <!-- 操作按钮 -->
+      <view class="map-actions">
+        <button class="action-btn save" bindtap="saveStaticMap">保存图片</button>
+        <button class="action-btn share" bindtap="shareStaticMap">分享地图</button>
+      </view>
+    </view>
+  </view>
+</view>
+</view>

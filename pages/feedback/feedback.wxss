@@ -1,0 +1,143 @@
+/* pages/feedback/feedback.wxss */
+.feedback-container {
+  padding: 20rpx 30rpx;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+}
+
+.feedback-header {
+  padding: 30rpx 0;
+  text-align: center;
+}
+
+.feedback-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.form-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid #eee;
+  padding: 10rpx 0;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 200rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.word-count {
+  display: block;
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.placeholder {
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+.uploader-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.uploader-btn {
+  width: 180rpx;
+  height: 180rpx;
+  border: 1rpx dashed #ccc;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.uploader-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.uploader-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.uploader-preview {
+  width: 180rpx;
+  height: 180rpx;
+  position: relative;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #ff4d4f;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24rpx;
+}
+
+.submit-btn {
+  margin-top: 60rpx;
+  background-color: #07c160;
+  color: white;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+}
+
+.submit-btn-hover {
+  opacity: 0.8;
+}
